@@ -2,7 +2,7 @@
 
 **Animated lyrics and ambient lighting for your Windows desktop.** Follow a song word by word, see the album cover, and control playback from behind your desktop icons. OSOKA uses Windows Media Controls and works with Spotify, Apple Music and supported browser sessions.
 
-[**Get OSOKA 0.1.8 for Windows x64**](https://github.com/Anozzs806/OSOKA/releases/download/v0.1.8/OSOKA-0.1.8-win-x64.zip) · [Preview gallery](#preview-gallery) · [Build from source](#build-from-source) · [MIT license](LICENSE)
+[**Get OSOKA 0.1.8 for Windows x64**](https://github.com/Anozzs806/OSOKA/releases/download/v0.1.8/OSOKA-0.1.8-win-x64.zip) · [Preview gallery](#preview-gallery) · [Build from source](#build-from-source) · [MIT license](LICENSE) · [♥ **Support me**](https://sociabuzz.com/anozzs/tribe)
 
 ![Album Stage in motion with an illustrated sunset sleeve, timed sample text and drifting edge lights](docs/previews/album-stage.webp)
 
