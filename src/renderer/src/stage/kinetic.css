@@ -1,0 +1,117 @@
+.kinetic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.kinetic > svg {
+  position: absolute;
+  z-index: -1;
+  width: 80%;
+  height: 86%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  color: var(--lit);
+  opacity: 0.75;
+  filter: drop-shadow(0 0 4px #0a0c1970);
+}
+.magnetic {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.original:is([data-style='Magnetic Rose'], [data-style='Record'], [data-style='Particle Image']) {
+  overflow: visible;
+}
+.kinetic-line {
+  max-width: 86%;
+  font-weight: 790;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0.035em 0.12em #000b;
+}
+.kinetic-word {
+  display: inline-block;
+  white-space: pre;
+  vertical-align: middle;
+}
+[data-style='Wall'] .kinetic-line {
+  display: grid;
+  width: 83%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55em 0.62em;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  align-items: center;
+}
+[data-style='Wall'] .kinetic-word {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-style='Silk'] .kinetic-line {
+  font-family: Georgia, serif;
+  font-style: italic;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+[data-style='Butter'] .kinetic-line {
+  letter-spacing: -0.05em;
+}
+[data-style='Butter'] .inline-icon {
+  margin-left: 0.08em;
+}
+.original .msg-bubble span {
+  -webkit-text-stroke: 0;
+}
+.original .msg-bubble {
+  box-shadow: 0 0.15em 0.5em #0002;
+}
+.original .slot-cell {
+  text-shadow: 0 0.025em 0.15em #020412a0;
+}
+.original .slot-decoy {
+  color: inherit;
+}
+
+.network .terminal {
+  left: 50%;
+  font-family: Consolas, monospace;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.network .terminal span:first-child:not(.typing) {
+  display: inline-block;
+  margin-right: 0.6em;
+  color: var(--secondary);
+}
+.terminal svg {
+  height: 0.96em;
+  width: 0.96em;
+  vertical-align: middle;
+}
+.terminal.current:after {
+  content: '';
+  display: inline-block;
+  width: 0.52em;
+  height: 1em;
+  background: #ff6240;
+  vertical-align: -0.16em;
+  margin-left: 0.08em;
+  box-shadow: 0 0 0.2em #ff65495e;
+}
+.original[data-style='Constellation'] .token::before {
+  width: 0.6em;
+  height: 0.6em;
+  clip-path: polygon(50% 0, 64% 37%, 100% 50%, 64% 63%, 50% 100%, 36% 63%, 0 50%, 36% 37%);
+  border-radius: 0;
+}
+.original[data-style='Constellation'] .current::before {
+  filter: drop-shadow(0 0 6px currentColor);
+  transform: scale(1.3);
+}

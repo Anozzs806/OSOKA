@@ -1,0 +1,176 @@
+/* An icon sitting in a line of text (the "Visual" variants of the other styles). */
+.inline-icon {
+  margin-left: 0.22em;
+  vertical-align: -0.14em;
+}
+
+body[data-mode='always'] .visual-text {
+  text-shadow: 0 0.02em 0.14em rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Shared ---------- */
+
+/* A layer (element or canvas) that covers the whole display. */
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Lines ---------- */
+
+.lines-track {
+  position: absolute;
+  top: 0;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  will-change: transform;
+}
+
+.lines-line {
+  padding: 0.18em 0;
+  transform-origin: 0 50%;
+}
+
+.lines-word {
+  display: inline-block;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.lines-rest {
+  opacity: 0.5;
+}
+
+/* ---------- Messages ---------- */
+
+.msg-thread {
+  position: absolute;
+  top: 0;
+  height: 0;
+  font-weight: 450;
+  line-height: 1.3;
+}
+
+.msg-bubble {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  max-width: var(--bubble-max, 78%);
+  padding: 0.52em 0.85em;
+  border-radius: 1.05em;
+  overflow-wrap: break-word;
+  will-change: transform, opacity;
+}
+
+.msg-in {
+  left: 0;
+  border-bottom-left-radius: 0.3em;
+  transform-origin: 0 100%;
+}
+
+.msg-out {
+  right: 0;
+  border-bottom-right-radius: 0.3em;
+  transform-origin: 100% 100%;
+}
+
+.msg-typing {
+  display: flex;
+  gap: 0.28em;
+  padding: 0.78em 0.95em;
+}
+
+.msg-typing i {
+  display: block;
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+/* ---------- Slot ---------- */
+
+.slot-cell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 1.22em;
+  overflow: hidden;
+  border-radius: 0.2em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22em;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.slot-face {
+  height: 1.22em;
+  white-space: nowrap;
+}
+
+.slot-decoy {
+  color: var(--secondary);
+  opacity: 0.6;
+}
+
+.msg-bubble span {
+  transition: opacity 0.16s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .msg-bubble span {
+    transition: none;
+  }
+}
+
+.msg-thread {
+  font-weight: 510;
+}
+.msg-bubble.msg-in:not(.tail),
+.msg-bubble.msg-out:not(.tail) {
+  border-radius: 1.05em;
+}
+.msg-with-map {
+  width: min(var(--bubble-max), 16em);
+  overflow: hidden;
+}
+.msg-map {
+  margin: -0.52em -0.85em 0.45em;
+  background: #26334a;
+}
+.msg-map svg {
+  display: block;
+  width: 100%;
+  height: 4.6em;
+}
+.msg-place {
+  margin-top: 0.68em;
+  font-size: 0.7em;
+  opacity: 0.7;
+  letter-spacing: 0.01em;
+}
+.msg-bubble.fresh:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  animation: msg-ring 0.48s ease-out forwards;
+}
+@keyframes msg-ring {
+  from {
+    box-shadow: inset 0 0 0 0.1em #ffffff9a;
+  }
+  to {
+    box-shadow: inset 0 0 0 0.02em #fff0;
+  }
+}
+.original:is([data-style='Messages'], [data-style='Messages Visual']) {
+  mask-image: linear-gradient(transparent, #000 15%, #000 95%, transparent);
+}
+.msg-bubble:not(.msg-typing) span {
+  transition: none;
+}

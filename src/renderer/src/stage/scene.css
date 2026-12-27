@@ -1,0 +1,129 @@
+.scene {
+  --accent: #87f5cf;
+  --ink: #fff6e8;
+  --size: 52px;
+  --face: Inter;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  font:
+    700 var(--size) / 1.36 var(--face),
+    sans-serif;
+  text-align: center;
+  color: var(--ink);
+  text-shadow: 0 2px 14px #060e15ab;
+  overflow: hidden;
+}
+.phrase {
+  max-width: 86%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.phrase:empty {
+  display: none;
+}
+.phrase span {
+  display: inline-block;
+  white-space: pre-wrap;
+  opacity: 0.58;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4),
+    opacity 0.2s,
+    color 0.2s;
+}
+.phrase .past,
+.phrase .now {
+  opacity: 1;
+}
+.phrase .now {
+  color: var(--accent);
+}
+.after {
+  font-size: 0.46em;
+  font-weight: 500;
+  opacity: 0.6;
+  max-width: 75%;
+  text-wrap: balance;
+}
+.after:empty {
+  display: none;
+}
+[data-look='Wave'] .now {
+  transform: translateY(-0.19em) rotate(-3deg);
+}
+[data-look='Wave'] .now + span {
+  transform: translateY(0.07em);
+}
+[data-look='Ink'] .phrase {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+[data-look='Ink'] .now {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left 91%/100% 0.09em;
+  animation: stroke 0.34s ease-out;
+}
+@keyframes stroke {
+  from {
+    background-size: 0 0.09em;
+    filter: blur(4px);
+  }
+}
+[data-look='Neon'] .now {
+  text-shadow:
+    0 0 0.14em currentColor,
+    0 0 0.55em var(--accent);
+  animation: ignite 0.32s ease-out;
+}
+@keyframes ignite {
+  0%,
+  40% {
+    opacity: 0.45;
+  }
+  25%,
+  100% {
+    opacity: 1;
+  }
+}
+[data-look='Cards'] .phrase {
+  background: #102326de;
+  border-radius: 0.4em;
+  padding: 0.4em 0.7em;
+  box-shadow: 0 0.2em 0.7em #07191945;
+}
+[data-look='Cards'] .now {
+  transform: translateY(-0.05em);
+  color: #10191b;
+  background: var(--accent);
+  border-radius: 0.16em;
+  box-shadow: 0 0 0 0.06em var(--accent);
+  text-shadow: none;
+}
+[data-look='Orbit'] .now {
+  position: relative;
+  transform: scale(1.08);
+}
+[data-look='Orbit'] .now:after {
+  content: '';
+  position: absolute;
+  inset: -0.01em -0.14em;
+  border: 0.04em solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-9deg);
+  animation: turn 0.5s ease-out;
+}
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: rotate(32deg) scale(0.7);
+  }
+}
+.frozen *,
+.frozen *:after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}

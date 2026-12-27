@@ -1,0 +1,84 @@
+.song-cover {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+.song-intro {
+  position: absolute;
+  z-index: 2;
+  top: 48%;
+  left: 50%;
+  width: min(82%, 1200px);
+  text-align: center;
+  color: white;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 3px #000c) drop-shadow(0 4px 22px #000a);
+  transition:
+    top 0.48s cubic-bezier(0.25, 0.76, 0.22, 1),
+    transform 0.48s;
+}
+.song-intro b,
+.song-intro small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.song-intro b {
+  font-size: min(5.5vw, 7vh);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+.song-intro small {
+  font-size: min(2.8vw, 3vh);
+  opacity: 0.88;
+  margin-top: 0.35em;
+}
+.song-intro.compact {
+  top: var(--dock, 10%);
+  transform: translate(-50%, -50%) scale(0.5);
+}
+.song-intro.instant {
+  transition: none;
+}
+.meter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.42vh;
+  height: 4vh;
+  margin-bottom: 1vh;
+}
+.meter i {
+  height: 2.7vh;
+  width: 0.44vh;
+  border-radius: 4px;
+  background: var(--wash);
+  animation: bounce-meter 0.62s ease-in-out infinite alternate;
+}
+.meter i:nth-child(2n) {
+  animation-delay: -0.41s;
+}
+.meter i:nth-child(3n) {
+  animation-delay: -0.76s;
+}
+@keyframes bounce-meter {
+  from {
+    transform: scaleY(0.32);
+  }
+  to {
+    transform: scaleY(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .song-intro {
+    transition: none;
+  }
+  .meter i {
+    animation: none;
+  }
+}

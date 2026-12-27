@@ -1,0 +1,200 @@
+.glow {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wallpaper main,
+.layer main {
+  position: relative;
+  overflow: hidden;
+}
+.layer main {
+  background:
+    radial-gradient(
+      ellipse at 14% 4%,
+      color-mix(in srgb, var(--wash, #82dbbf) 18%, transparent),
+      transparent 57%
+    ),
+    radial-gradient(
+      ellipse at 82% 108%,
+      color-mix(in srgb, var(--sunset, #ff8855) 20%, transparent),
+      transparent 62%
+    ),
+    var(--backdrop, #10202a);
+}
+.wallpaper {
+  overflow: hidden;
+}
+.original {
+  position: absolute;
+  inset: 0;
+  font:
+    700 1rem 'Inter Variable',
+    'Segoe UI',
+    sans-serif;
+  overflow: hidden;
+  text-rendering: geometricPrecision;
+  transform-origin: center;
+}
+#hostError {
+  color: #ffc6aa;
+  font-weight: 600;
+}
+.wheel {
+  width: 118px;
+  height: 118px;
+  cursor: crosshair;
+  border-radius: 50%;
+  touch-action: none;
+  background:
+    radial-gradient(circle closest-side, #fff, transparent),
+    conic-gradient(from 90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  position: relative;
+}
+.wheel i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 2px 1px #0009;
+  transform: translate(-50%, -50%);
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.chips button {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+.chips .picked {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+#brightness {
+  max-width: 125px;
+}
+#preview .scene {
+  pointer-events: none;
+}
+
+.wallpaper,
+.wallpaper main {
+  background: transparent;
+}
+.wallpaper .phrase span:not([data-look='Cards'] .now),
+.wallpaper .original span,
+.wallpaper .original .ship-word {
+  -webkit-text-stroke: 0.055em #000b;
+  paint-order: stroke fill;
+}
+.wallpaper .phrase,
+.wallpaper .original {
+  filter: drop-shadow(0 2px 2px #000c) drop-shadow(0 0 5px #0009);
+}
+
+.network,
+.network > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.network .token {
+  position: absolute;
+  translate: -50% -50%;
+  white-space: pre;
+  text-shadow:
+    0 1px 6px #000,
+    0 0 4px #000;
+  -webkit-text-stroke: 0.05em #0009;
+  paint-order: stroke fill;
+}
+.network .current {
+  font-weight: 800;
+}
+.network small {
+  opacity: 0.74;
+  font-size: 0.55em;
+}
+.network b {
+  display: block;
+  text-align: center;
+  margin-bottom: 0.2em;
+}
+.network b svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.original[data-style='Constellation'] .token::before {
+  content: '';
+  display: block;
+  width: 0.18em;
+  height: 0.18em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0.4em currentColor;
+  margin: 0 auto 0.22em;
+}
+.styles button {
+  white-space: normal;
+  line-height: 1.18;
+}
+.wallpaper .after {
+  text-shadow:
+    0 1px 3px black,
+    0 0 5px black;
+}
+
+/* A paused line should never freeze on a blurred or dim animation frame. */
+.scene.frozen .phrase .now,
+.scene.frozen .phrase .now:after {
+  animation: none;
+}
+.wallpaper [data-look='Neon'] .phrase .now {
+  -webkit-text-stroke: 0.07em #000d;
+  text-shadow:
+    0 1px 3px #000,
+    0 0 0.22em var(--accent);
+}
+
+/* Keep the original stylesheet's position and zoom transformations intact. */
+:is(.wallpaper main, .layer main, #preview) > :is(.scene, .original) {
+  translate: var(--drift-x, 0px) var(--drift-y, 0px);
+  rotate: var(--lean, 0deg);
+  transition:
+    translate 380ms cubic-bezier(0.17, 0.77, 0.24, 1),
+    rotate 420ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.wallpaper main, .layer main, #preview) > :is(.scene, .original) {
+    transition: none;
+    translate: none;
+    rotate: none;
+  }
+}
+
+.low-power.wallpaper .original,
+.low-power.wallpaper .phrase,
+.low-power .mini .original,
+.low-power #preview .original {
+  filter: none;
+}
+.low-power.wallpaper .original,
+.low-power.wallpaper .phrase {
+  text-shadow: 0 0.04em 0.14em #000d;
+}
+.low-power .album-lines :is(.future, .past, .current) {
+  filter: none;
+}
+.low-power .album-cover-active .song-cover {
+  filter: brightness(0.55);
+}

@@ -1,0 +1,9 @@
+node_modules/
+out/
+release/
+snapshots/
+*.log
+.remember/
+.claude/
+resources/Loopback.exe
+resources/Desktop.exe
